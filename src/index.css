@@ -1,0 +1,77 @@
+@import "@fontsource-variable/geist";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 212 38% 96%;
+    --foreground: 222 47% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 12%;
+    --primary: 223 83% 55%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 190 86% 42%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 213 30% 91%;
+    --muted-foreground: 220 13% 36%;
+    --accent: 205 100% 92%;
+    --accent-foreground: 222 47% 12%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214 24% 79%;
+    --input: 214 24% 79%;
+    --ring: 223 83% 55%;
+    --radius: 0.625rem;
+  }
+
+  .dark {
+    --background: 223 34% 9%;
+    --foreground: 210 40% 98%;
+    --card: 223 32% 12%;
+    --card-foreground: 210 40% 98%;
+    --popover: 223 32% 12%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 219 92% 68%;
+    --primary-foreground: 223 34% 9%;
+    --secondary: 188 81% 47%;
+    --secondary-foreground: 223 34% 9%;
+    --muted: 222 22% 20%;
+    --muted-foreground: 215 18% 72%;
+    --accent: 221 30% 17%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 222 20% 24%;
+    --input: 222 20% 24%;
+    --ring: 219 92% 68%;
+  }
+
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply antialiased text-foreground;
+    font-family: "Sora", "Inter", "Segoe UI", sans-serif;
+    min-height: 100dvh;
+    background:
+      radial-gradient(circle at 8% 6%, hsl(var(--primary) / 0.16), transparent 40%),
+      radial-gradient(circle at 92% 8%, hsl(var(--secondary) / 0.15), transparent 42%),
+      radial-gradient(circle at 50% 100%, hsl(var(--primary) / 0.08), transparent 35%),
+      hsl(var(--background));
+  }
+
+  #root {
+    min-height: 100dvh;
+  }
+  .theme {
+    --font-heading: var(--font-sans);
+    --font-sans: 'Geist Variable', sans-serif;
+  }
+  html {
+    @apply font-sans;
+  }
+}

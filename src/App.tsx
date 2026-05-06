@@ -36,6 +36,9 @@ function App() {
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({})
   const [result, setResult] = useState<PriceBreakdown | null>(null)
   const [requestError, setRequestError] = useState<string | null>(null)
+  const [requestErrorKind, setRequestErrorKind] = useState<
+    'validation' | 'delivery_unavailable' | 'remote' | null
+  >(null)
   const [isCalculating, setIsCalculating] = useState(false)
   const [isLocating, setIsLocating] = useState(false)
 
@@ -53,12 +56,14 @@ function App() {
     event.preventDefault()
     setIsCalculating(true)
     setRequestError(null)
+    setRequestErrorKind(null)
     setFieldErrors({})
 
     const response = await calculateDeliveryPricingApiController(formValues)
 
     if (response.ok) {
       setResult(response.data)
+      setRequestErrorKind(null)
       setIsCalculating(false)
       return
     }
@@ -69,6 +74,7 @@ function App() {
 
     setResult(null)
     setRequestError(response.error.message)
+    setRequestErrorKind(response.error.kind)
     setIsCalculating(false)
   }
 
@@ -80,6 +86,7 @@ function App() {
 
     setIsLocating(true)
     setRequestError(null)
+    setRequestErrorKind(null)
 
     navigator.geolocation.getCurrentPosition(
       (position) => {
@@ -89,6 +96,7 @@ function App() {
       },
       (error) => {
         setRequestError(`Unable to fetch location: ${error.message}`)
+        setRequestErrorKind('remote')
         setIsLocating(false)
       },
       { enableHighAccuracy: true, timeout: 8000 },
@@ -99,6 +107,7 @@ function App() {
     updateValue('userLatitude', defaultValues.userLatitude)
     updateValue('userLongitude', defaultValues.userLongitude)
     setRequestError(null)
+    setRequestErrorKind(null)
   }
 
   return (
@@ -234,14 +243,6 @@ function App() {
                     {isLocating ? <Loader2 className="mr-2 size-4 animate-spin" /> : <LocateFixed className="mr-2 size-4" />}
                     Get location
                   </Button>
-                  <Button
-                    type="button"
-                    variant="outline"
-                    className="w-full sm:w-auto"
-                    onClick={handleResetLocation}
-                  >
-                    Reset location
-                  </Button>
 
                   <Button
                     type="submit"
@@ -266,10 +267,17 @@ function App() {
             </CardHeader>
             <CardContent className="space-y-3 p-4 pt-2">
               {requestError ? (
-                <Alert className="border-destructive/40 bg-destructive/5">
-                  <AlertTitle>Calculation issue</AlertTitle>
-                  <AlertDescription>{requestError}</AlertDescription>
-                </Alert>
+                <div className="space-y-2">
+                  <Alert className="border-destructive/40 bg-destructive/5">
+                    <AlertTitle>Calculation issue</AlertTitle>
+                    <AlertDescription>{requestError}</AlertDescription>
+                  </Alert>
+                  {requestErrorKind === 'delivery_unavailable' ? (
+                    <Button type="button" variant="outline" className="w-full" onClick={handleResetLocation}>
+                      Reset location
+                    </Button>
+                  ) : null}
+                </div>
               ) : null}
 
               {result ? (

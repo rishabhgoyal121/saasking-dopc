@@ -197,3 +197,10 @@
 - Chosen: add a `Reset location` button beside location actions.
 - Why: Improves usability and avoids unnecessary full-page reloads.
 - Trade-off: One additional control in the form action row.
+
+### Decision 29: Contextual reset location action only for delivery-unavailable error
+- Context: User wanted `Reset location` directly under the calculation issue warning, only when the issue is out-of-radius delivery.
+- Options considered: keep reset button always visible in form actions, show reset conditionally near error context.
+- Chosen: remove reset from base action row and show it under the alert only when `error.kind === delivery_unavailable`.
+- Why: Keeps UI focused and provides recovery action exactly where users need it.
+- Trade-off: Reset action is hidden during other error states.
